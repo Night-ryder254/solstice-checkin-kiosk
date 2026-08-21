@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Status — Solstice Events{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;">
+    <h1>{{ attendee_id }}</h1>
+    {% if record %}
+        <p class="subtitle">Print job: {{ record.print_job_id[:8] }}…</p>
+        {% if record.status.value == "pending" %}
+            <div style="margin: 1.5rem 0;">
+                <div style="display:inline-block; padding:0.6rem 1.4rem; border-radius:999px; background:var(--pending-bg); color:var(--pending); font-weight:600;">
+                    ⏳ Printing badge…
+                </div>
+                <p class="subtitle" style="margin-top:1rem;">This will update automatically once printing completes.</p>
+            </div>
+        {% else %}
+            <div style="margin: 1.5rem 0;">
+                <div style="display:inline-block; padding:0.6rem 1.4rem; border-radius:999px; background:var(--success-bg); color:var(--success); font-weight:600;">
+                    ✅ Checked In
+                </div>
+                <p class="subtitle" style="margin-top:1rem;">Welcome to the event! Returning to scan screen…</p>
+            </div>
+        {% endif %}
+    {% else %}
+        <p class="subtitle">No record found for this attendee.</p>
+    {% endif %}
+    <a class="link" href="/">← Scan next attendee</a>
+</div>
+<script>
+    {% if record and record.status.value == "pending" %}
+        setTimeout(() => location.reload(), 1500);
+    {% elif record and record.status.value == "checked_in" %}
+        setTimeout(() => window.location.href = "/", 2000);
+    {% endif %}
+</script>
+{% endblock %}

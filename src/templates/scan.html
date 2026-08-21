@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Scan — Solstice Events{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Scan Attendee</h1>
+    <p class="subtitle">Point the camera at the badge QR, or type the ID manually.</p>
+
+    <div id="qr-reader" style="margin-bottom: 1.25rem; border-radius: 10px; overflow: hidden;"></div>
+
+    <form action="/checkin" method="post" id="checkin-form">
+        <input type="text" name="attendee_id" id="attendee_id" placeholder="Attendee ID" autofocus required autocomplete="off">
+        <button type="submit">Check In</button>
+    </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script>
+    const qrReader = new Html5Qrcode("qr-reader");
+    const config = { fps: 10, qrbox: { width: 220, height: 220 } };
+
+    Html5Qrcode.getCameras().then(cameras => {
+        if (cameras && cameras.length) {
+            qrReader.start(
+                { facingMode: "environment" },
+                config,
+                (decodedText) => {
+                    document.getElementById("attendee_id").value = decodedText;
+                    qrReader.stop().then(() => {
+                        document.getElementById("checkin-form").submit();
+                    });
+                },
+                (errorMessage) => { /* ignore per-frame scan misses */ }
+            );
+        }
+    }).catch(() => {
+        // No camera available — manual entry below still works
+    });
+</script>
+{% endblock %}

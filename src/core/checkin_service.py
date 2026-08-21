@@ -1,10 +1,10 @@
 import logging
 from datetime import datetime, timezone
 from src.repository.checkin_repository import CheckInRepository
-from src.queue.publisher import publish_print_job
 from src.schemas.checkin import PrintCompleteEvent
 
 logger = logging.getLogger("checkin_service")
+
 
 class CheckInService:
     def __init__(self, repo: CheckInRepository):
@@ -16,6 +16,8 @@ class CheckInService:
         print job was actually created (False if attendee was already
         checked in or already has a pending job).
         """
+        from src.queue.publisher import publish_print_job
+
         existing = self.repo.get(attendee_id)
 
         if existing is not None:
@@ -45,3 +47,28 @@ class CheckInService:
         self.repo.mark_print_job_processed(event.print_job_id, datetime.now(timezone.utc))
         logger.info(f"Attendee {event.attendee_id} checked in via print job {event.print_job_id}")
         return "checked_in"
+
+
+def simulate_vendor_print_and_callback(attendee_id: str, print_job_id: str):
+    """
+    Simulates the vendor's printer finishing the job and calling back.
+    In production this would be the vendor's real system hitting our
+    webhook; here we simulate the delay and call the same service method
+    the real webhook would trigger, to keep the demo self-contained.
+    """
+    import time
+    from src.repository.db import SessionLocal
+
+    time.sleep(3)  # simulate real printer delay
+
+    db = SessionLocal()
+    try:
+        service = CheckInService(CheckInRepository(db))
+        event = PrintCompleteEvent(
+            print_job_id=print_job_id,
+            attendee_id=attendee_id,
+            completed_at=datetime.now(timezone.utc),
+        )
+        service.apply_print_complete(event)
+    finally:
+        db.close()

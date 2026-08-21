@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Solstice Events{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px;">
+    <h1>Recent Check-Ins</h1>
+    <p class="subtitle">{{ records|length }} attendee(s) recorded</p>
+    <table>
+        <tr>
+            <th>Attendee</th>
+            <th>Status</th>
+            <th>Updated</th>
+            <th>QR</th>
+        </tr>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.attendee_id }}</td>
+            <td>
+                {% if r.status.value == "pending" %}
+                    <span style="color:var(--pending);">⏳ Pending</span>
+                {% else %}
+                    <span style="color:var(--success);">✅ Checked In</span>
+                {% endif %}
+            </td>
+            <td>{{ r.updated_at.strftime("%H:%M:%S") }}</td>
+            <td><a class="link" href="/qr/{{ r.attendee_id }}" target="_blank">View QR</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p style="margin-top:1.5rem;"><a class="link" href="/">← Scan another attendee</a></p>
+</div>
+{% endblock %}
