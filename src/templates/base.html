@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Solstice Events{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #151d30;
+            --surface-2: #1c2740;
+            --border: #2a3654;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --pending: #f59e0b;
+            --pending-bg: #451a03;
+            --success: #22c55e;
+            --success-bg: #052e16;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            min-height: 100vh;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.1rem; }
+        .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+        .topbar nav a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; margin-left: 1.5rem; }
+        .topbar nav a:hover { color: var(--text); }
+        main { display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem; min-height: calc(100vh - 64px); }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .card h1 { font-size: 1.3rem; margin: 0 0 0.4rem; }
+        .card .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.75rem; }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+        input[type="text"]:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+        button {
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        button:hover { background: var(--accent-hover); }
+        a.link { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+        a.link:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { text-align: left; color: var(--text-muted); font-weight: 600; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        td { padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border); }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="brand"><span class="brand-dot"></span> Solstice Events — Check-In</div>
+        <nav>
+            <a href="/">Scan</a>
+            <a href="/dashboard">Dashboard</a>
+        </nav>
+    </div>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

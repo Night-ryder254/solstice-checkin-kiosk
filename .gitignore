@@ -4,3 +4,5 @@ __pycache__/
 .env
 *.db
 .pytest_cache/
+webhook_payload.json
+webhook_signature.txt
