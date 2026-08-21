@@ -29,7 +29,7 @@ async def receive_print_complete(
         raise HTTPException(status_code=401, detail="Invalid signature")
 
     try:
-        event = PrintCompleteEvent.parse_raw(raw_body)
+        event = PrintCompleteEvent.model_validate_json(raw_body)
     except Exception as e:
         logger.warning(f"Rejected webhook: malformed payload ({e})")
         raise HTTPException(status_code=422, detail="Malformed payload")
